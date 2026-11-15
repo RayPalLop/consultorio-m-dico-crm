@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+<!-- AGENT-MEMORY:BEGIN -->
+- Role checks live in src/lib/permissions.ts (UI) and mirror RLS via has_role/is_staff in the DB; why: RLS is the real guard, UI only hides controls.
+- Pages read/write via the browser client under RLS (no server fns yet); staff list comes from the list_staff() RPC because user_roles is not readable by non-admins.
+- First signup becomes admin via the handle_new_user trigger; others stay role-less until an admin assigns a role in /equipo.
+<!-- AGENT-MEMORY:END -->
