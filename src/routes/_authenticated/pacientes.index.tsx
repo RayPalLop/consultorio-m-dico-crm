@@ -29,9 +29,20 @@ function Patients() {
       <div className="px-4 sm:px-8">
         <div className="relative max-w-sm mb-4">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input className="pl-9" aria-label="Buscar pacientes" placeholder="Buscar por nombre, cédula o teléfono" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Input className="pl-9 h-11" aria-label="Buscar pacientes por nombre, cédula o teléfono" placeholder="Nombre, cédula o teléfono" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        <div className="rounded-lg border bg-card overflow-x-auto">
+        <div className="grid gap-3 md:hidden pb-6">
+          {list.map((p) => <article key={p.id} className="min-w-0 rounded-lg border bg-card p-4">
+            <Button asChild variant="link" className="h-auto min-h-11 w-full justify-start p-0 whitespace-normal text-left"><Link to="/pacientes/$id" params={{ id: p.id }} className="break-words">{p.last_name}, {p.first_name}</Link></Button>
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm">
+              <dt className="text-muted-foreground">Cédula</dt><dd className="break-words">{p.document_id || "—"}</dd>
+              <dt className="text-muted-foreground">Teléfono</dt><dd className="break-words">{p.phone || "—"}</dd>
+              <dt className="text-muted-foreground">Seguro</dt><dd className="break-words">{p.insurance || "—"}</dd>
+            </dl>
+          </article>)}
+          {list.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">Sin pacientes.</p>}
+        </div>
+        <div className="hidden md:block rounded-lg border bg-card overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead className="bg-muted text-muted-foreground text-left">
               <tr><th className="px-4 py-3">Paciente</th><th className="px-4 py-3">Cédula</th><th className="px-4 py-3">Teléfono</th><th className="px-4 py-3">Seguro</th></tr>

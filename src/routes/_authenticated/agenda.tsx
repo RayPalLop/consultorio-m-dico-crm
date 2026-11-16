@@ -42,11 +42,11 @@ function Agenda() {
     <div>
       <PageHeader title="Agenda" subtitle={`Semana del ${week.toLocaleDateString("es-EC", { day: "numeric", month: "long" })}`}
         action={<AppointmentDialog trigger={<Button><Plus className="h-4 w-4" /> Nueva cita</Button>} />} />
-      <div className="px-4 sm:px-8 flex flex-wrap items-center gap-3 mb-4">
+      <div className="px-4 sm:px-8 grid grid-cols-[auto_minmax(0,1fr)_auto] sm:flex sm:flex-wrap items-center gap-3 mb-4 [&_button]:min-h-11 [&_button]:min-w-11">
         <Button variant="outline" size="icon" aria-label="Semana anterior" title="Semana anterior" onClick={() => shift(-7)}><ChevronLeft className="h-4 w-4" /></Button>
         <Button variant="outline" onClick={() => setWeek(startOfWeek(new Date()))}>Hoy</Button>
         <Button variant="outline" size="icon" aria-label="Semana siguiente" title="Semana siguiente" onClick={() => shift(7)}><ChevronRight className="h-4 w-4" /></Button>
-        <select aria-label="Filtrar por médico" className={`${selectCls} max-w-xs`} value={doctor} onChange={(e) => setDoctor(e.target.value)}>
+        <select aria-label="Filtrar por médico" className={`${selectCls} min-w-0 h-11 col-span-3 sm:max-w-xs`} value={doctor} onChange={(e) => setDoctor(e.target.value)}>
           <option value="">Todos los médicos</option>
           {doctors.map((d) => <option key={d.id} value={d.id}>{d.full_name || d.email}</option>)}
         </select>
@@ -55,15 +55,16 @@ function Agenda() {
         {days.map((d) => {
           const items = (data ?? []).filter((a) => new Date(a.starts_at).toDateString() === d.toDateString());
           return (
-            <div key={d.toISOString()} className={`rounded-xl border bg-card min-h-48 ${d.toDateString() === today ? "ring-2 ring-accent" : ""}`}>
+            <div key={d.toISOString()} className={`min-w-0 border-b xl:border xl:rounded-lg xl:min-h-48 ${d.toDateString() === today ? "border-accent" : ""}`}>
               <div className="px-3 py-2 border-b text-sm font-medium capitalize">{d.toLocaleDateString("es-EC", { weekday: "short", day: "numeric" })}</div>
               <div className="p-2 space-y-2">
+                {items.length === 0 && <p className="py-2 text-xs text-muted-foreground">Sin citas.</p>}
                 {items.map((a) => (
                   <AppointmentDialog key={a.id} appointment={a} trigger={
                     <Button variant="secondary" className="h-auto w-full flex-col items-stretch text-left whitespace-normal rounded-lg p-2 text-xs gap-1">
-                      <div className="flex flex-wrap gap-1 justify-between font-mono"><span>{time(a.starts_at)}</span><StatusBadge status={a.status} /></div>
-                      <div className="font-medium text-sm">{a.patients?.first_name} {a.patients?.last_name}</div>
-                      {a.reason && <div className="text-muted-foreground truncate">{a.reason}</div>}
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-1 items-center font-mono"><span>{time(a.starts_at)}</span><StatusBadge status={a.status} /></div>
+                      <div className="min-w-0 break-words font-medium text-sm">{a.patients?.first_name} {a.patients?.last_name}</div>
+                      {a.reason && <div className="min-w-0 break-words text-muted-foreground">{a.reason}</div>}
                     </Button>} />
                 ))}
               </div>

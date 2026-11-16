@@ -32,6 +32,7 @@ use the editor.
 <!-- AGENT-MEMORY:BEGIN -->
 - Content routes use src/lib/page-meta.ts for complete page-specific social metadata; why: every shareable page needs its own title and description.
 - The authenticated layout keeps a collapsible mobile navigation and desktop sidebar; why: clinic workflows must remain usable on narrow screens without changing the session gate.
+- Patient and payment lists render stacked records below md and tables above it; why: actions and record details must be reachable without horizontal scrolling on small phones.
 - Role checks live in src/lib/permissions.ts (UI) and mirror RLS via has_role/is_staff in the DB; why: RLS is the real guard, UI only hides controls.
 - Pages read/write via the browser client under RLS (no server fns yet); staff list comes from the list_staff() RPC because user_roles is not readable by non-admins.
 - First signup becomes admin via the handle_new_user trigger; others stay role-less until an admin assigns a role in /equipo.

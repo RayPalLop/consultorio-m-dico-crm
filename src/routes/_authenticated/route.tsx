@@ -39,17 +39,17 @@ function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-background">
-      <header className="no-print lg:hidden flex items-center justify-between border-b bg-sidebar text-sidebar-foreground px-4 py-3">
+      <header className="no-print sticky top-0 z-40 lg:hidden grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b bg-sidebar text-sidebar-foreground px-4 py-3">
         <Link to="/dashboard" className="flex items-center gap-2 font-display font-semibold"><Stethoscope className="h-5 w-5 text-sidebar-primary" /> Clínica CRM</Link>
-        <Button variant="ghost" size="icon" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="clinic-navigation" onClick={() => setMenuOpen(!menuOpen)} className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+        <Button variant="ghost" size="icon" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="clinic-navigation" onClick={() => setMenuOpen(!menuOpen)} className="h-11 w-11 shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
           {menuOpen ? <X /> : <Menu />}
         </Button>
       </header>
       <aside id="clinic-navigation" className={`no-print w-full lg:w-60 shrink-0 bg-sidebar text-sidebar-foreground flex-col lg:flex ${menuOpen ? "flex" : "hidden"}`}>
-        <div className="px-5 py-6 flex items-center gap-2 font-display font-semibold text-sidebar-accent-foreground">
+        <div className="hidden lg:flex px-5 py-6 items-center gap-2 font-display font-semibold text-sidebar-accent-foreground">
           <Stethoscope className="h-5 w-5 text-sidebar-primary" /> Clínica CRM
         </div>
-        <nav aria-label="Navegación principal" className="flex-1 px-3 space-y-1">
+        <nav aria-label="Navegación principal" className="flex-1 px-3 py-2 space-y-1 [&_a]:min-h-11">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setMenuOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-sidebar-accent"
               activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground font-medium" }}>
