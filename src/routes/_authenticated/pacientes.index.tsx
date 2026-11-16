@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -9,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/_authenticated/pacientes/")({
-  head: () => ({ meta: [{ title: "Pacientes — Clínica CRM" }, { name: "description", content: "Listado de pacientes del consultorio." }] }),
+  head: () => ({ meta: pageMeta("Pacientes — Clínica CRM", "Listado de pacientes del consultorio.") }),
   component: Patients,
 });
 
@@ -25,13 +26,13 @@ function Patients() {
     <div>
       <PageHeader title="Pacientes" subtitle={`${data?.length ?? 0} registrados`}
         action={<PatientDialog trigger={<Button><Plus className="h-4 w-4" /> Nuevo paciente</Button>} />} />
-      <div className="px-8">
+      <div className="px-4 sm:px-8">
         <div className="relative max-w-sm mb-4">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input className="pl-9" placeholder="Buscar por nombre, cédula o teléfono" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Input className="pl-9" aria-label="Buscar pacientes" placeholder="Buscar por nombre, cédula o teléfono" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        <div className="rounded-xl border bg-card overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="rounded-lg border bg-card overflow-x-auto">
+          <table className="w-full min-w-[560px] text-sm">
             <thead className="bg-muted text-muted-foreground text-left">
               <tr><th className="px-4 py-3">Paciente</th><th className="px-4 py-3">Cédula</th><th className="px-4 py-3">Teléfono</th><th className="px-4 py-3">Seguro</th></tr>
             </thead>

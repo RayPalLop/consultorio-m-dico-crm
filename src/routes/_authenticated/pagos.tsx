@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -13,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/_authenticated/pagos")({
-  head: () => ({ meta: [{ title: "Pagos — Clínica CRM" }, { name: "description", content: "Cobros y recibos del consultorio." }] }),
+  head: () => ({ meta: pageMeta("Pagos — Clínica CRM", "Cobros y recibos del consultorio.") }),
   component: Payments,
 });
 
@@ -40,9 +41,9 @@ function Payments() {
     <div>
       <PageHeader title="Pagos" subtitle="Cobros por consulta y servicios"
         action={can && <PaymentDialog trigger={<Button><Plus className="h-4 w-4" /> Registrar pago</Button>} />} />
-      <div className="px-8 pb-8 no-print">
-        <div className="rounded-xl border bg-card overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="px-4 sm:px-8 pb-8 no-print">
+        <div className="rounded-lg border bg-card overflow-x-auto">
+          <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-muted text-muted-foreground text-left">
               <tr><th className="px-4 py-3">Fecha</th><th className="px-4 py-3">Paciente</th><th className="px-4 py-3">Concepto</th><th className="px-4 py-3">Método</th><th className="px-4 py-3 text-right">Monto</th><th className="px-4 py-3">Estado</th><th /></tr>
             </thead>

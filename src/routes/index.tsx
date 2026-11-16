@@ -1,15 +1,11 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarDays, ClipboardList, Users, Wallet, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Clínica CRM — Gestión para consultorios médicos" },
-      { name: "description", content: "Pacientes, agenda, historia clínica y cobros de tu consultorio en un solo lugar." },
-      { property: "og:title", content: "Clínica CRM — Gestión para consultorios médicos" },
-      { property: "og:description", content: "Pacientes, agenda, historia clínica y cobros de tu consultorio en un solo lugar." },
-    ],
+    meta: pageMeta("Clínica CRM — Gestión para consultorios médicos", "Pacientes, agenda, historia clínica y cobros de tu consultorio en un solo lugar."),
   }),
   component: Index,
 });

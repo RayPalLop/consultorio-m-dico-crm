@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,7 +7,7 @@ import { money, time } from "@/lib/format";
 import { useMe } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Panel — Clínica CRM" }, { name: "description", content: "Resumen del día del consultorio." }] }),
+  head: () => ({ meta: pageMeta("Panel — Clínica CRM", "Resumen del día del consultorio.") }),
   component: Dashboard,
 });
 
@@ -41,15 +42,15 @@ function Dashboard() {
   return (
     <div>
       <PageHeader title={`Hola, ${me?.name?.split(" ")[0] ?? ""}`} subtitle={new Date().toLocaleDateString("es-EC", { dateStyle: "full" })} />
-      <div className="px-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="px-4 sm:px-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="rounded-xl border bg-card p-5 shadow-soft">
             <p className="text-sm text-muted-foreground">{s.label}</p>
-            <p className="mt-2 font-display text-3xl font-semibold">{s.value}</p>
+            <p className="mt-2 break-words font-display text-2xl font-semibold">{s.value}</p>
           </div>
         ))}
       </div>
-      <div className="px-8 py-8">
+      <div className="px-4 sm:px-8 py-8">
         <div className="rounded-xl border bg-card">
           <div className="flex items-center justify-between px-5 py-4 border-b">
             <h2 className="font-semibold">Citas de hoy</h2>

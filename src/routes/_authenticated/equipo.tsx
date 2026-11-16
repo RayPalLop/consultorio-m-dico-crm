@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -8,7 +9,7 @@ import { PageHeader } from "@/components/page";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export const Route = createFileRoute("/_authenticated/equipo")({
-  head: () => ({ meta: [{ title: "Equipo — Clínica CRM" }, { name: "description", content: "Gestión de usuarios y roles." }] }),
+  head: () => ({ meta: pageMeta("Equipo — Clínica CRM", "Gestión de usuarios y roles.") }),
   component: Team,
 });
 
@@ -28,13 +29,13 @@ function Team() {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["staff"] }); qc.invalidateQueries({ queryKey: ["me"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
-  if (!canManageTeam(me?.roles ?? [])) return <div className="p-8 text-muted-foreground">Solo administradores.</div>;
+  if (!canManageTeam(me?.roles ?? [])) return <div className="p-4 sm:p-8 text-muted-foreground">Solo administradores.</div>;
   return (
     <div>
       <PageHeader title="Equipo" subtitle="Las personas se registran en la página de acceso; aquí les asignas su rol." />
-      <div className="px-8 pb-8">
-        <div className="rounded-xl border bg-card overflow-hidden">
-          <table className="w-full text-sm">
+      <div className="px-4 sm:px-8 pb-8">
+        <div className="rounded-lg border bg-card overflow-x-auto">
+          <table className="w-full min-w-[640px] text-sm">
             <thead className="bg-muted text-muted-foreground text-left">
               <tr><th className="px-4 py-3">Nombre</th><th className="px-4 py-3">Correo</th>{ROLES.map((r) => <th key={r} className="px-4 py-3 text-center">{ROLE_LABEL[r]}</th>)}</tr>
             </thead>

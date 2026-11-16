@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Pencil, Plus } from "lucide-react";
@@ -11,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/_authenticated/pacientes/$id")({
-  head: () => ({ meta: [{ title: "Ficha del paciente — Clínica CRM" }, { name: "description", content: "Datos, historia clínica, citas y pagos del paciente." }] }),
+  head: () => ({ meta: pageMeta("Ficha del paciente — Clínica CRM", "Datos, historia clínica, citas y pagos del paciente.") }),
   component: PatientDetail,
 });
 
@@ -36,23 +37,23 @@ function PatientDetail() {
     queryKey: ["consultations", id], enabled: canViewClinical(roles),
     queryFn: async () => (await supabase.from("consultations").select("*").eq("patient_id", id).order("created_at", { ascending: false })).data ?? [],
   });
-  if (!p) return <div className="p-8 text-muted-foreground">Cargando…</div>;
+  if (!p) return <div className="p-4 sm:p-8 text-muted-foreground">Cargando…</div>;
   const info: [string, string | null][] = [
     ["Cédula", p.document_id], ["Nacimiento", p.birth_date ? `${date(p.birth_date)} (${age(p.birth_date)} años)` : null],
     ["Sexo", p.sex], ["Teléfono", p.phone], ["Correo", p.email], ["Seguro", p.insurance], ["Dirección", p.address],
   ];
   return (
-    <div className="px-8 py-8">
+    <div className="px-4 sm:px-8 py-8">
       <Link to="/pacientes" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:underline"><ArrowLeft className="h-4 w-4" /> Pacientes</Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold">{p.first_name} {p.last_name}</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold break-words">{p.first_name} {p.last_name}</h1>
           {p.allergies && <p className="mt-2 inline-flex rounded-md bg-destructive/10 px-2 py-1 text-sm text-destructive">Alergias: {p.allergies}</p>}
         </div>
         <PatientDialog patient={p} trigger={<Button variant="outline"><Pencil className="h-4 w-4" /> Editar</Button>} />
       </div>
       <Tabs defaultValue="datos" className="mt-6">
-        <TabsList>
+        <TabsList className="flex h-auto w-fit max-w-full flex-wrap">
           <TabsTrigger value="datos">Datos</TabsTrigger>
           {canViewClinical(roles) && <TabsTrigger value="historia">Historia clínica</TabsTrigger>}
           <TabsTrigger value="citas">Citas</TabsTrigger>
@@ -60,7 +61,7 @@ function PatientDetail() {
         </TabsList>
         <TabsContent value="datos">
           <div className="rounded-xl border bg-card p-6 grid gap-4 sm:grid-cols-2">
-            {info.map(([k, v]) => <div key={k}><p className="text-xs text-muted-foreground">{k}</p><p>{v || "—"}</p></div>)}
+            {info.map(([k, v]) => <div key={k}><p className="text-xs text-muted-foreground">{k}</p><p className="break-words">{v || "—"}</p></div>)}
             <div className="sm:col-span-2"><p className="text-xs text-muted-foreground">Antecedentes</p><p className="whitespace-pre-wrap">{p.medical_history || "—"}</p></div>
           </div>
         </TabsContent>
@@ -91,12 +92,12 @@ function PatientDetail() {
           <div className="rounded-xl border bg-card divide-y">
             {appts?.map((a) => (
               <AppointmentDialog key={a.id} appointment={a} trigger={
-                <button className="w-full flex items-center gap-4 px-5 py-3 text-left hover:bg-muted/50">
-                  <span className="w-48 text-sm">{dateTime(a.starts_at)}</span>
+                <Button variant="ghost" className="h-auto w-full flex flex-wrap justify-start gap-3 px-5 py-3 text-left whitespace-normal hover:bg-muted/50">
+                  <span className="w-full sm:w-48 text-sm">{dateTime(a.starts_at)}</span>
                   <span className="flex-1">{a.reason}</span>
                   <span className="text-sm text-muted-foreground">{docName(a.doctor_id)}</span>
                   <StatusBadge status={a.status} />
-                </button>} />
+                </Button>} />
             ))}
             {appts?.length === 0 && <p className="p-5 text-muted-foreground">Sin citas.</p>}
           </div>
@@ -105,7 +106,7 @@ function PatientDetail() {
           {canManagePayments(roles) && <PaymentDialog patientId={id} trigger={<Button><Plus className="h-4 w-4" /> Registrar pago</Button>} />}
           <div className="rounded-xl border bg-card divide-y">
             {pays?.map((x) => (
-              <div key={x.id} className="flex items-center gap-4 px-5 py-3">
+              <div key={x.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
                 <span className="w-32 text-sm">{date(x.created_at)}</span>
                 <span className="flex-1">{x.concept} · <span className="capitalize text-muted-foreground">{x.method}</span></span>
                 <span className="font-medium">{money(Number(x.amount))}</span>

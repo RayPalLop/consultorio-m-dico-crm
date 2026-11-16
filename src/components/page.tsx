@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="no-print flex flex-wrap items-end justify-between gap-4 px-8 pt-8 pb-6">
-      <div>
-        <h1 className="text-3xl font-semibold">{title}</h1>
+    <div className="no-print flex flex-wrap items-end justify-between gap-4 px-4 sm:px-8 pt-6 sm:pt-8 pb-6">
+      <div className="min-w-0 break-words">
+        <h1 className="text-2xl sm:text-3xl font-semibold">{title}</h1>
         {subtitle && <p className="text-muted-foreground mt-1">{subtitle}</p>}
       </div>
       {action}

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -9,12 +10,7 @@ import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
-    meta: [
-      { title: "Iniciar sesión — Clínica CRM" },
-      { name: "description", content: "Accede al CRM de tu consultorio médico." },
-      { property: "og:title", content: "Iniciar sesión — Clínica CRM" },
-      { property: "og:description", content: "Accede al CRM de tu consultorio médico." },
-    ],
+    meta: pageMeta("Iniciar sesión — Clínica CRM", "Accede al CRM de tu consultorio médico."),
   }),
   component: AuthPage,
 });
@@ -63,6 +59,7 @@ function AuthPage() {
       </div>
       <div className="flex items-center justify-center p-6">
         <form onSubmit={submit} className="w-full max-w-sm space-y-5">
+          <Link to="/" className="lg:hidden flex items-center gap-2 font-display font-semibold"><Stethoscope className="h-5 w-5 text-accent" /> Clínica CRM</Link>
           <div>
             <h1 className="text-2xl font-semibold">{mode === "in" ? "Iniciar sesión" : "Crear cuenta"}</h1>
             <p className="text-sm text-muted-foreground mt-1">
@@ -86,9 +83,9 @@ function AuthPage() {
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Procesando…" : mode === "in" ? "Entrar" : "Registrarme"}
           </Button>
-          <button type="button" className="w-full text-sm text-accent hover:underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+          <Button variant="link" type="button" className="w-full h-auto whitespace-normal text-sm" onClick={() => setMode(mode === "in" ? "up" : "in")}>
             {mode === "in" ? "¿No tienes cuenta? Regístrate" : "¿Ya tienes cuenta? Inicia sesión"}
-          </button>
+          </Button>
         </form>
       </div>
     </div>

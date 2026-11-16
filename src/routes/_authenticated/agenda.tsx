@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -10,7 +11,7 @@ import { time } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/agenda")({
-  head: () => ({ meta: [{ title: "Agenda — Clínica CRM" }, { name: "description", content: "Agenda semanal de citas por médico." }] }),
+  head: () => ({ meta: pageMeta("Agenda — Clínica CRM", "Agenda semanal de citas por médico.") }),
   component: Agenda,
 });
 
@@ -41,16 +42,16 @@ function Agenda() {
     <div>
       <PageHeader title="Agenda" subtitle={`Semana del ${week.toLocaleDateString("es-EC", { day: "numeric", month: "long" })}`}
         action={<AppointmentDialog trigger={<Button><Plus className="h-4 w-4" /> Nueva cita</Button>} />} />
-      <div className="px-8 flex flex-wrap items-center gap-3 mb-4">
-        <Button variant="outline" size="icon" onClick={() => shift(-7)}><ChevronLeft className="h-4 w-4" /></Button>
+      <div className="px-4 sm:px-8 flex flex-wrap items-center gap-3 mb-4">
+        <Button variant="outline" size="icon" aria-label="Semana anterior" title="Semana anterior" onClick={() => shift(-7)}><ChevronLeft className="h-4 w-4" /></Button>
         <Button variant="outline" onClick={() => setWeek(startOfWeek(new Date()))}>Hoy</Button>
-        <Button variant="outline" size="icon" onClick={() => shift(7)}><ChevronRight className="h-4 w-4" /></Button>
-        <select className={`${selectCls} max-w-xs`} value={doctor} onChange={(e) => setDoctor(e.target.value)}>
+        <Button variant="outline" size="icon" aria-label="Semana siguiente" title="Semana siguiente" onClick={() => shift(7)}><ChevronRight className="h-4 w-4" /></Button>
+        <select aria-label="Filtrar por médico" className={`${selectCls} max-w-xs`} value={doctor} onChange={(e) => setDoctor(e.target.value)}>
           <option value="">Todos los médicos</option>
           {doctors.map((d) => <option key={d.id} value={d.id}>{d.full_name || d.email}</option>)}
         </select>
       </div>
-      <div className="px-8 pb-8 grid gap-3 md:grid-cols-7">
+      <div className="px-4 sm:px-8 pb-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-7">
         {days.map((d) => {
           const items = (data ?? []).filter((a) => new Date(a.starts_at).toDateString() === d.toDateString());
           return (
@@ -59,18 +60,18 @@ function Agenda() {
               <div className="p-2 space-y-2">
                 {items.map((a) => (
                   <AppointmentDialog key={a.id} appointment={a} trigger={
-                    <button className="w-full text-left rounded-lg bg-secondary/60 hover:bg-secondary p-2 text-xs space-y-1">
-                      <div className="flex justify-between font-mono"><span>{time(a.starts_at)}</span><StatusBadge status={a.status} /></div>
+                    <Button variant="secondary" className="h-auto w-full flex-col items-stretch text-left whitespace-normal rounded-lg p-2 text-xs gap-1">
+                      <div className="flex flex-wrap gap-1 justify-between font-mono"><span>{time(a.starts_at)}</span><StatusBadge status={a.status} /></div>
                       <div className="font-medium text-sm">{a.patients?.first_name} {a.patients?.last_name}</div>
                       {a.reason && <div className="text-muted-foreground truncate">{a.reason}</div>}
-                    </button>} />
+                    </Button>} />
                 ))}
               </div>
             </div>
           );
         })}
       </div>
-      {doctors.length === 0 && <p className="px-8 text-sm text-muted-foreground">Asigna el rol Médico a alguien en <Link to="/equipo" className="text-accent underline">Equipo</Link> para agendar citas.</p>}
+      {doctors.length === 0 && <p className="px-4 sm:px-8 text-sm text-muted-foreground">Asigna el rol Médico a alguien en <Link to="/equipo" className="text-accent underline">Equipo</Link> para agendar citas.</p>}
     </div>
   );
 }
