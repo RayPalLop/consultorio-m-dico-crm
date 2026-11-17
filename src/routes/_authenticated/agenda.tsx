@@ -62,7 +62,7 @@ function Agenda() {
                 {items.map((a) => (
                   <AppointmentDialog key={a.id} appointment={a} trigger={
                     <Button variant="secondary" className="h-auto w-full flex-col items-stretch text-left whitespace-normal rounded-lg p-2 text-xs gap-1">
-                      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-1 items-center font-mono"><span>{time(a.starts_at)}</span><StatusBadge status={a.status} /></div>
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto] xl:grid-cols-1 gap-1 items-center font-mono"><span className="min-w-0 break-words">{time(a.starts_at)}</span><span className="justify-self-start"><StatusBadge status={a.status} /></span></div>
                       <div className="min-w-0 break-words font-medium text-sm">{a.patients?.first_name} {a.patients?.last_name}</div>
                       {a.reason && <div className="min-w-0 break-words text-muted-foreground">{a.reason}</div>}
                     </Button>} />
