@@ -5,6 +5,8 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useStaff } from "@/hooks/use-auth";
+import { reminderLink } from "@/lib/whatsapp";
+import { MessageCircle } from "lucide-react";
 import { PageHeader, StatusBadge } from "@/components/page";
 import { AppointmentDialog, selectCls } from "@/components/forms";
 import { time } from "@/lib/format";
@@ -30,7 +32,7 @@ function Agenda() {
   const { data } = useQuery({
     queryKey: ["appointments", "week", week.toISOString(), doctor],
     queryFn: async () => {
-      let q = supabase.from("appointments").select("*, patients(first_name,last_name)").gte("starts_at", week.toISOString()).lt("starts_at", end.toISOString()).order("starts_at");
+      let q = supabase.from("appointments").select("*, patients(first_name,last_name,phone)").gte("starts_at", week.toISOString()).lt("starts_at", end.toISOString()).order("starts_at");
       if (doctor) q = q.eq("doctor_id", doctor);
       return (await q).data ?? [];
     },
@@ -59,14 +61,18 @@ function Agenda() {
               <div className="px-3 py-2 border-b text-sm font-medium capitalize">{d.toLocaleDateString("es-EC", { weekday: "short", day: "numeric" })}</div>
               <div className="p-2 space-y-2">
                 {items.length === 0 && <p className="py-2 text-xs text-muted-foreground">Sin citas.</p>}
-                {items.map((a) => (
-                  <AppointmentDialog key={a.id} appointment={a} trigger={
+                {items.map((a) => {
+                  const wa = a.status !== "cancelada" && a.status !== "atendida" ? reminderLink(a.patients?.phone, a.patients?.first_name ?? "", a.starts_at) : null;
+                  return (<div key={a.id} className="space-y-1">
+                  <AppointmentDialog appointment={a} trigger={
                     <Button variant="secondary" className="h-auto w-full flex-col items-stretch text-left whitespace-normal rounded-lg p-2 text-xs gap-1">
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] xl:grid-cols-1 gap-1 items-center font-mono"><span className="min-w-0 break-words">{time(a.starts_at)}</span><span className="justify-self-start"><StatusBadge status={a.status} /></span></div>
                       <div className="min-w-0 break-words font-medium text-sm">{a.patients?.first_name} {a.patients?.last_name}</div>
                       {a.reason && <div className="min-w-0 break-words text-muted-foreground">{a.reason}</div>}
                     </Button>} />
-                ))}
+                  {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex min-h-9 items-center justify-center gap-1 rounded-md border text-xs font-medium text-accent hover:bg-muted"><MessageCircle className="h-3.5 w-3.5" /> Recordar por WhatsApp</a>}
+                  </div>);
+                })}
               </div>
             </div>
           );

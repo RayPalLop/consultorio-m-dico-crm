@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, LayoutDashboard, LogOut, Menu, X, Stethoscope, Users, UserCog, Wallet } from "lucide-react";
+import { CalendarDays, LayoutDashboard, LogOut, Menu, X, Stethoscope, Users, UserCog, Wallet, BarChart3 } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMe } from "@/hooks/use-auth";
@@ -21,6 +21,7 @@ const nav = [
   { to: "/pacientes", label: "Pacientes", icon: Users },
   { to: "/agenda", label: "Agenda", icon: CalendarDays },
   { to: "/pagos", label: "Pagos", icon: Wallet },
+  { to: "/reportes", label: "Reportes", icon: BarChart3 },
 ] as const;
 
 function Layout() {

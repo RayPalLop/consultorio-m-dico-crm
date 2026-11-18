@@ -7,3 +7,6 @@
 - [x] Crear pacientes, citas y pagos de ejemplo, identificados como ficticios: 2 pacientes, 2 citas, 1 consulta, 3 pagos.
 - [x] Probar con sesión iniciada: panel, pacientes, agenda, historia clínica y pagos; altas, búsqueda, reprogramación, filtro médico, cobro, recibo y persistencia correctos. Panel: 2 citas, USD 85 cobrados y USD 20 pendientes.- [x] Recuperación de contraseña
 - [x] Evitar dos citas del mismo médico a la misma hora
+- [x] Recordatorios por WhatsApp (botón manual)
+- [x] Reportes
+- [ ] Facturación electrónica: pospuesta por el usuario
