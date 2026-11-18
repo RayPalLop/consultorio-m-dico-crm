@@ -23,6 +23,13 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  async function forgot() {
+    if (!email) { toast.error("Escribe tu correo primero."); return; }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+    if (error) toast.error("No se pudo enviar el correo.");
+    else toast.success("Te enviamos un enlace para cambiar la contraseña.");
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -83,6 +90,9 @@ function AuthPage() {
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Procesando…" : mode === "in" ? "Entrar" : "Registrarme"}
           </Button>
+          {mode === "in" && (
+            <Button variant="link" type="button" className="w-full h-auto text-sm" onClick={forgot}>¿Olvidaste tu contraseña?</Button>
+          )}
           <Button variant="link" type="button" className="w-full h-auto whitespace-normal text-sm" onClick={() => setMode(mode === "in" ? "up" : "in")}>
             {mode === "in" ? "¿No tienes cuenta? Regístrate" : "¿Ya tienes cuenta? Inicia sesión"}
           </Button>

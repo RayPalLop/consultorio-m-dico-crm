@@ -15,6 +15,13 @@
       "when": 1794701377602,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794960106360,
+      "tag": "0002_prevent_double_booking",
+      "breakpoints": true
     }
   ]
 }
