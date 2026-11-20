@@ -9,4 +9,5 @@
 - [x] Evitar dos citas del mismo médico a la misma hora
 - [x] Recordatorios por WhatsApp (botón manual)
 - [x] Reportes
-- [ ] Facturación electrónica: pospuesta por el usuario
+- [ ] Revisar el código y probar el flujo completo antes de publicar.
+- [ ] Facturación electrónica: descartada por el usuario.
