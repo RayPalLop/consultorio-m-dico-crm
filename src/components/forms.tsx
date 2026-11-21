@@ -90,6 +90,8 @@ function usePatientsLite() {
 
 export function AppointmentDialog({ appointment, patientId, trigger }: { appointment?: Tables<"appointments">; patientId?: string; trigger: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [selectedPatient, setSelectedPatient] = useState(appointment?.patient_id ?? patientId ?? "");
+  const [selectedDoctor, setSelectedDoctor] = useState(appointment?.doctor_id ?? "");
   const qc = useQueryClient();
   const { data: staff } = useStaff();
   const { data: patients } = usePatientsLite();
@@ -120,13 +122,13 @@ export function AppointmentDialog({ appointment, patientId, trigger }: { appoint
         <DialogHeader><DialogTitle>{a ? "Editar cita" : "Nueva cita"}</DialogTitle></DialogHeader>
         <form className="grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); m.mutate(fd(e.currentTarget)); }}>
           <Field label="Paciente" full>
-            <select name="patient_id" required className={selectCls} defaultValue={a?.patient_id ?? patientId ?? ""}>
+            <select name="patient_id" required className={selectCls} value={selectedPatient} onChange={(e) => setSelectedPatient(e.target.value)}>
               <option value="" disabled>Seleccionar…</option>
               {patients?.map((p) => <option key={p.id} value={p.id}>{p.last_name}, {p.first_name}</option>)}
             </select>
           </Field>
           <Field label="Médico" full>
-            <select name="doctor_id" required className={selectCls} defaultValue={a?.doctor_id ?? ""}>
+            <select name="doctor_id" required className={selectCls} value={selectedDoctor} onChange={(e) => setSelectedDoctor(e.target.value)}>
               <option value="" disabled>Seleccionar…</option>
               {doctors.map((d) => <option key={d.id} value={d.id}>{d.full_name || d.email}</option>)}
             </select>
@@ -149,6 +151,7 @@ export function AppointmentDialog({ appointment, patientId, trigger }: { appoint
 
 export function PaymentDialog({ patientId, trigger }: { patientId?: string; trigger: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [selectedPatient, setSelectedPatient] = useState(patientId ?? "");
   const qc = useQueryClient();
   const { data: patients } = usePatientsLite();
   const m = useMutation({
@@ -170,7 +173,7 @@ export function PaymentDialog({ patientId, trigger }: { patientId?: string; trig
         <DialogHeader><DialogTitle>Registrar pago</DialogTitle></DialogHeader>
         <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); m.mutate(fd(e.currentTarget)); }}>
           <Field label="Paciente">
-            <select name="patient_id" required className={selectCls} defaultValue={patientId ?? ""}>
+            <select name="patient_id" required className={selectCls} value={selectedPatient} onChange={(e) => setSelectedPatient(e.target.value)}>
               <option value="" disabled>Seleccionar…</option>
               {patients?.map((p) => <option key={p.id} value={p.id}>{p.last_name}, {p.first_name}</option>)}
             </select>
