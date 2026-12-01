@@ -12,7 +12,7 @@ quiero crear un CRM para consultorio mdedico
 
 This project was built with 
 
-## Build with Lovable
+## Build with VS-Code
 
 Continue developing this project in the 
 
