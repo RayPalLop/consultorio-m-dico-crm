@@ -25,6 +25,7 @@ export type Database = {
           starts_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doctor_id: string
@@ -74,8 +75,9 @@ export type Database = {
           prescription: string | null
           reason: string | null
           treatment: string | null
-          vitals: Json
+          vitals: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           appointment_id?: string | null
           created_at?: string
@@ -87,7 +89,7 @@ export type Database = {
           prescription?: string | null
           reason?: string | null
           treatment?: string | null
-          vitals?: Json
+          vitals?: NonNullable<Json>
         }
         Update: {
           appointment_id?: string | null
@@ -100,7 +102,7 @@ export type Database = {
           prescription?: string | null
           reason?: string | null
           treatment?: string | null
-          vitals?: Json
+          vitals?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -142,6 +144,7 @@ export type Database = {
           phone: string | null
           sex: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           allergies?: string | null
@@ -186,6 +189,7 @@ export type Database = {
           patient_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           appointment_id?: string | null
@@ -232,6 +236,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -252,6 +257,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -278,7 +284,7 @@ export type Database = {
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       list_staff: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           full_name: string
